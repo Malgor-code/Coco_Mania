@@ -106,11 +106,11 @@ Material:
     - _WetDarken: 0.6
     - _WetEdgeWidth: 0.5
     - _WetGloss: 0.5
-    - _WetHeight: 0.79
+    - _WetHeight: 0.49
     - _WetLapHeight: 0.5
     - _WetLapSpeed: 1.81
     - _WetNoiseAmount: 1
-    - _WetNoiseScale: 20
+    - _WetNoiseScale: 0.1
     - _WetSoftness: 0.001
     m_Colors:
     - _BaseColor: {r: 1, g: 0.9874359, b: 0.9386792, a: 1}
