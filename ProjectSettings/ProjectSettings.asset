@@ -913,11 +913,11 @@ PlayerSettings:
   m_MobileRenderingPath: 1
   metroPackageName: coconut
   metroPackageVersion: 
-  metroCertificatePath: 
+  metroCertificatePath: Assets/WSATestCertificate.pfx
   metroCertificatePassword: 
-  metroCertificateSubject: 
-  metroCertificateIssuer: 
-  metroCertificateNotAfter: 0000000000000000
+  metroCertificateSubject: OddDuckInteractive
+  metroCertificateIssuer: OddDuckInteractive
+  metroCertificateNotAfter: 80152575a49bde01
   metroApplicationDescription: coconut
   wsaImages: {}
   metroTileShortName: 
