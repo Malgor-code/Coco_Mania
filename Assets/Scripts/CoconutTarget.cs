@@ -162,7 +162,7 @@ public class CoconutTarget : MonoBehaviour, ICoconutHost
         decals.ResetDecals();
         visuals.SetBaseScale(typedScale);
         visuals.ResetState();
-
+        enabled = passive != NullPassive.Instance;
         float stun = anim.PlaySpawn();
         if (stun > 0f && wander != null) wander.Stun(stun);
     }
@@ -220,7 +220,8 @@ public class CoconutTarget : MonoBehaviour, ICoconutHost
         visuals.SetDead();
         if (hitCollider != null) hitCollider.enabled = false;
         if (wander != null) wander.enabled = false;
-
+        bool broke = fragments.Break(lastHitFrom, SizeRatio); 
+        if (broke) visuals.HideRenderer();
         if (fragments.Break(lastHitFrom, SizeRatio)) visuals.HideRenderer();
 
         GameObject deathFx = deathParticles != null ? Instantiate(deathParticles, transform.position, Quaternion.identity) : null;
@@ -234,7 +235,7 @@ public class CoconutTarget : MonoBehaviour, ICoconutHost
         if (spawner != null)
         {
             spawner.RemoveCoconut(this);
-            spawner.ReleaseDelayed(this, DestroyDelay); 
+            spawner.ReleaseDelayed(this, broke ? fragments.Lifetime + 0.2f : DestroyDelay);
         }
         else
         {

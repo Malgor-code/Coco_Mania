@@ -1,9 +1,8 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public class CoconutFragments : MonoBehaviour
 {
-    [Tooltip("Prefabs de pedazos. Se ignoran si el coco ya tiene hijos con FragmentFader.")]
+    [Tooltip("YA NO SE USA: los pedazos son hijos del prefab del coco (cada uno con FragmentFader).")]
     public GameObject[] fragmentPrefabs;
 
     [Header("Rotura")]
@@ -19,95 +18,154 @@ public class CoconutFragments : MonoBehaviour
     public float fadeDuration = 1.2f;
     [Range(0f, 1f)] public float shrinkTo = 0.6f;
 
+    [Header("Optimizacion")]
+    [Tooltip("Capa para los pedazos. Crea la capa 'Fragments' en Tags & Layers y en Edit > Project Settings > Physics apaga Fragments x Fragments en la Layer Collision Matrix. Vacio = no cambia la capa.")]
+    public string fragmentLayerName = "Fragments";
+
     const float PieceLinearDrag = 0.5f;
     const float PieceAngularDrag = 1.5f;
     const float TorqueNoise = 0.25f;
     const float MinSideOffset = 0.01f;
 
+    class Piece
+    {
+        public FragmentFader fader;
+        public Transform tr;
+        public Rigidbody rb;
+        public ConstantForce cf;
+        public Collider[] cols;
+        public Renderer[] rends;
+        public Transform parent;
+        public Vector3 localPos;
+        public Quaternion localRot;
+        public Vector3 localScale;
+        public bool detached;
+    }
+
+    Piece[] pieces = new Piece[0];
     FragmentFader[] childPieces = new FragmentFader[0];
+    bool anyDetached;
 
     public FragmentFader[] ChildPieces => childPieces;
+    public float Lifetime => lifetime;
 
     public void Init()
     {
+        int layer = string.IsNullOrEmpty(fragmentLayerName) ? -1 : LayerMask.NameToLayer(fragmentLayerName);
+
         childPieces = GetComponentsInChildren<FragmentFader>(true);
-        foreach (var p in childPieces)
+        pieces = new Piece[childPieces.Length];
+
+        for (int i = 0; i < childPieces.Length; i++)
         {
-            foreach (var r in p.GetComponentsInChildren<Renderer>(true))
-                if (!(r is ParticleSystemRenderer)) r.enabled = false;
-            foreach (var c in p.GetComponentsInChildren<Collider>(true))
-                c.enabled = false;
-            var rb = p.GetComponent<Rigidbody>();
-            if (rb != null) rb.isKinematic = true;
+            FragmentFader f = childPieces[i];
+            f.enabled = false;
+
+            var p = new Piece();
+            p.fader = f;
+            p.tr = f.transform;
+            p.parent = p.tr.parent;
+            p.localPos = p.tr.localPosition;
+            p.localRot = p.tr.localRotation;
+            p.localScale = p.tr.localScale;
+
+            var rends = new System.Collections.Generic.List<Renderer>();
+            foreach (var r in f.GetComponentsInChildren<Renderer>(true))
+                if (!(r is ParticleSystemRenderer)) rends.Add(r);
+            p.rends = rends.ToArray();
+
+            p.cols = f.GetComponentsInChildren<Collider>(true);
+            if (p.cols.Length == 0) p.cols = new Collider[] { f.gameObject.AddComponent<BoxCollider>() };
+
+            p.rb = f.GetComponent<Rigidbody>();
+            if (p.rb == null) p.rb = f.gameObject.AddComponent<Rigidbody>();
+            p.rb.useGravity = true;
+            p.rb.linearDamping = PieceLinearDrag;
+            p.rb.angularDamping = PieceAngularDrag;
+            p.rb.maxDepenetrationVelocity = 1f;
+
+            p.cf = f.GetComponent<ConstantForce>();
+            if (p.cf == null) p.cf = f.gameObject.AddComponent<ConstantForce>();
+            p.cf.force = Vector3.down * p.rb.mass * gravity;
+
+            if (layer >= 0)
+                foreach (var t in f.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = layer;
+
+            SetPieceActive(p, false);
+            pieces[i] = p;
         }
     }
+
     public bool Break(Vector3 hitFrom, float sizeRatio)
     {
-        bool hasChildren = childPieces.Length > 0;
-        bool hasPrefabs = fragmentPrefabs != null && fragmentPrefabs.Length > 0;
-        if (!hasChildren && !hasPrefabs) return false;
+        if (pieces.Length == 0) return false;
+
+        if (anyDetached) RecycleAll();
 
         GetSlashBasis(hitFrom, out Vector3 slashDir, out Vector3 side);
-        List<GameObject> pieces = hasChildren ? DetachChildren() : InstantiatePrefabs(sizeRatio);
+        foreach (var p in pieces)
+            if (p != null && p.tr != null) Launch(p, slashDir, side);
 
-        IgnoreMutualCollisions(pieces);
-        foreach (var piece in pieces)
-            LaunchPiece(piece, slashDir, side);
+        anyDetached = true;
         return true;
     }
 
-    List<GameObject> DetachChildren()
+    public void Recycle(FragmentFader f)
     {
-        var list = new List<GameObject>(childPieces.Length);
-        foreach (var piece in childPieces)
-        {
-            if (piece == null) continue;
-
-            GameObject frag = Instantiate(piece.gameObject, piece.transform.position, piece.transform.rotation);
-            frag.transform.localScale = piece.transform.lossyScale;
-            frag.SetActive(true);
-            EnableRenderers(frag);
-
-            var cols = frag.GetComponentsInChildren<Collider>(true);
-            if (cols.Length == 0) frag.AddComponent<BoxCollider>();
-            else foreach (var c in cols) c.enabled = true;
-
-            list.Add(frag);
-        }
-        return list;
+        for (int i = 0; i < pieces.Length; i++)
+            if (pieces[i] != null && pieces[i].fader == f) { RecyclePiece(pieces[i]); return; }
     }
 
-    List<GameObject> InstantiatePrefabs(float sizeRatio)
+    public void RecycleAll()
     {
-        var list = new List<GameObject>(fragmentPrefabs.Length);
-        foreach (var prefab in fragmentPrefabs)
-        {
-            if (prefab == null) continue;
-            Vector3 pos = transform.TransformPoint(prefab.transform.localPosition);
-            Quaternion rot = transform.rotation * prefab.transform.localRotation;
-
-            GameObject frag = Instantiate(prefab, pos, rot);
-            frag.SetActive(true);
-            EnableRenderers(frag);
-            frag.transform.localScale *= sizeRatio;
-            list.Add(frag);
-        }
-        return list;
+        for (int i = 0; i < pieces.Length; i++)
+            if (pieces[i] != null) RecyclePiece(pieces[i]);
+        anyDetached = false;
     }
 
-    static void EnableRenderers(GameObject go)
+    void RecyclePiece(Piece p)
     {
-        foreach (var r in go.GetComponentsInChildren<Renderer>(true))
-            if (!(r is ParticleSystemRenderer)) r.enabled = true;
+        if (!p.detached || p.tr == null) return;
+        p.detached = false;
+
+        p.fader.enabled = false;
+        p.rb.linearVelocity = Vector3.zero;
+        p.rb.angularVelocity = Vector3.zero;
+        SetPieceActive(p, false);
+
+        p.tr.SetParent(p.parent, false);
+        p.tr.localPosition = p.localPos;
+        p.tr.localRotation = p.localRot;
+        p.tr.localScale = p.localScale;
     }
 
-    static void IgnoreMutualCollisions(List<GameObject> frags)
+    void SetPieceActive(Piece p, bool on)
     {
-        var cols = new List<Collider>();
-        foreach (var f in frags) cols.AddRange(f.GetComponentsInChildren<Collider>());
-        for (int i = 0; i < cols.Count; i++)
-            for (int j = i + 1; j < cols.Count; j++)
-                Physics.IgnoreCollision(cols[i], cols[j]);
+        foreach (var r in p.rends) if (r != null) r.enabled = on;
+        foreach (var c in p.cols) if (c != null) c.enabled = on;
+        p.cf.enabled = on;
+        p.rb.isKinematic = !on;
+    }
+
+    void Launch(Piece p, Vector3 slashDir, Vector3 side)
+    {
+        Transform t = p.tr;
+        t.SetParent(null, true);
+        p.detached = true;
+
+        SetPieceActive(p, true);
+
+        Vector3 off = t.position - transform.position;
+        off.y = 0f;
+        float sd = Vector3.Dot(off, side);
+        float sign = Mathf.Abs(sd) > MinSideOffset ? Mathf.Sign(sd) : (Random.value < 0.5f ? -1f : 1f);
+
+        float k = 1f + Random.Range(-randomness, randomness);
+        Vector3 v = slashDir * pushForce + side * sign * spreadForce + Vector3.up * upForce;
+        p.rb.AddForce(v * k, ForceMode.VelocityChange);
+        p.rb.AddTorque(side * (torque * k) + Random.insideUnitSphere * (torque * TorqueNoise), ForceMode.VelocityChange);
+
+        p.fader.Arm(lifetime, fadeDuration, shrinkTo, this);
     }
 
     void GetSlashBasis(Vector3 hitFrom, out Vector3 slashDir, out Vector3 side)
@@ -123,30 +181,9 @@ public class CoconutFragments : MonoBehaviour
         side = Vector3.Cross(Vector3.up, slashDir);
     }
 
-    void LaunchPiece(GameObject frag, Vector3 slashDir, Vector3 side)
+    void OnDestroy()
     {
-        Rigidbody rb = frag.GetComponent<Rigidbody>();
-        if (rb == null) rb = frag.AddComponent<Rigidbody>();
-        rb.isKinematic = false;
-        rb.useGravity = true;
-        rb.linearDamping = PieceLinearDrag;
-        rb.angularDamping = PieceAngularDrag;
-        rb.maxDepenetrationVelocity = 1f;
-
-        var cf = frag.GetComponent<ConstantForce>();
-        if (cf == null) cf = frag.AddComponent<ConstantForce>();
-        cf.force = Vector3.down * rb.mass * gravity;
-
-        Vector3 off = frag.transform.position - transform.position;
-        off.y = 0f;
-        float sd = Vector3.Dot(off, side);
-        float sign = Mathf.Abs(sd) > MinSideOffset ? Mathf.Sign(sd) : (Random.value < 0.5f ? -1f : 1f);
-
-        float k = 1f + Random.Range(-randomness, randomness);
-        Vector3 v = slashDir * pushForce + side * sign * spreadForce + Vector3.up * upForce;
-        rb.AddForce(v * k, ForceMode.VelocityChange);
-        rb.AddTorque(side * (torque * k) + Random.insideUnitSphere * (torque * TorqueNoise), ForceMode.VelocityChange);
-
-        FragmentFader.Attach(frag, lifetime, fadeDuration, shrinkTo);
+        foreach (var p in pieces)
+            if (p != null && p.detached && p.tr != null) Destroy(p.tr.gameObject);
     }
 }

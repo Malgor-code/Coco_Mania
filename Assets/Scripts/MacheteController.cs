@@ -76,7 +76,7 @@ public class MacheteController : MonoBehaviour
     [Range(0f, 1f)] public float shakeTraumaPerSwing = 0.06f;
     public float shakeDecaySpeed = 4f;
     public float shakeMaxOffset = 0.04f;
-
+    Camera cam;
     [Header("Feedback de fallo (vineta roja cuando el golpe no conecta)")]
     public Image missVignetteImage;
     public Image missVignetteImage2;
@@ -122,6 +122,7 @@ public class MacheteController : MonoBehaviour
 
     void Start()
     {
+        cam = Camera.main;
         groundPlane = new Plane(Vector3.up, new Vector3(0f, transform.position.y, 0f));
 
         macheteRestPosition = transform.position;
@@ -241,9 +242,9 @@ public class MacheteController : MonoBehaviour
 
     void FollowMouse()
     {
-        if (Camera.main == null) return;
+        if (cam == null) return;
 
-        Ray ray = Camera.main.ScreenPointToRay(GameInput.PointerPosition);
+        Ray ray = cam.ScreenPointToRay(GameInput.PointerPosition);
         if (groundPlane.Raycast(ray, out float distance))
         {
             Vector3 targetPoint = ray.GetPoint(distance);
@@ -348,26 +349,27 @@ public class MacheteController : MonoBehaviour
         impactPending = false;
         ApplyHit();
     }
-
+    static readonly List<CoconutTarget> _active = new List<CoconutTarget>(64);
+    static readonly List<CoconutTarget> _targets = new List<CoconutTarget>(64);
     void ApplyHit()
     {
         bool hitSomething = false;
         bool killedSomething = false;
         float multiHitMult = 1f;
-
         if (CoconutSpawner.Instance != null)
         {
             Vector3 a = transform.position; a.y = 0f;
             float radiusSqr = hitRadius * hitRadius;
-            var targets = new List<CoconutTarget>();
-            foreach (var coco in CoconutSpawner.Instance.GetActiveCoconuts())
+            _targets.Clear();
+            CoconutSpawner.Instance.GetActiveCoconutsNonAlloc(_active);
+            foreach (var coco in _active)
             {
                 if (coco == null) continue;
                 Vector3 b = coco.GetClosestHitPoint(transform.position); b.y = 0f;
-                if ((a - b).sqrMagnitude <= radiusSqr) targets.Add(coco);
+                if ((a - b).sqrMagnitude <= radiusSqr) _targets.Add(coco);
             }
-            multiHitMult = CombatManager.Instance.GetMultiHitMultiplier(targets.Count);
-            foreach (var coco in targets)
+            multiHitMult = CombatManager.Instance.GetMultiHitMultiplier(_targets.Count);
+            foreach (var coco in _targets)
             {
                 if (coco == null) continue;
 

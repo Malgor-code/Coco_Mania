@@ -407,7 +407,7 @@ GameObject:
   - component: {fileID: 5405440710405627454}
   - component: {fileID: 1844379547680249613}
   - component: {fileID: 4479082069331945324}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Msh_Coco_Reye (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -779,37 +779,6 @@ MonoBehaviour:
   coinPrefab: {fileID: 919132149155446097, guid: 029397fb4e38cec4d85631955137420c, type: 3}
   coinLifetime: 10
   coinPopForce: 3
-  abilitySettings:
-    resistenteReduction: 0.3
-    armaduraReduction: 0.5
-    diamanteReduction: 0.75
-    diamanteCritMultiplier: 4
-    fibraStackPerHit: 0.05
-    fibraMaxStack: 0.25
-    fibraResetTime: 1.5
-    tenazHpThreshold: 0.3
-    tenazReduction: 0.25
-    reboteHitsPerTrigger: 5
-    reboteStaminaPenalty: 2
-    fortificadoNormalDuration: 4
-    fortificadoBuffDuration: 3
-    fortificadoReduction: 0.4
-    fortificadoDarken: 0.45
-    implacableHitsToTrigger: 4
-    implacableWindow: 2
-    implacableBuffDuration: 2
-    implacableReduction: 0.3
-    regenDelayAfterHit: 2
-    regenPercentPerSecond: 0.03
-    supremoPhase2RegenPercent: 0.015
-    camuflajeVisibleDuration: 3
-    camuflajeHiddenDuration: 2
-    camuflajeHiddenAlpha: 0.2
-    maldicionDuration: 6
-    supremoPhase2Hp: 0.7
-    supremoPhase3Hp: 0.3
-    supremoPhase1Reduction: 0.2
-    supremoPhase3Reduction: 0.35
   hp: 0
   hpMax: 0
   lastDamageTaken: 0
@@ -1003,8 +972,8 @@ MonoBehaviour:
   torque: 1.2
   gravity: 15
   randomness: 1
-  lifetime: 3
-  fadeDuration: 1.2
+  lifetime: 1.5
+  fadeDuration: 0.8
   shrinkTo: 0.6
 --- !u!114 &2569188096022789803
 MonoBehaviour:
@@ -1144,16 +1113,32 @@ PrefabInstance:
       value: -0.49267468
       objectReference: {fileID: 0}
     - target: {fileID: -7589539880106441170, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -7589539880106441170, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7581998779692273734, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: -7581998779692273734, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -7525062727992675268, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -7525062727992675268, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -7012290258535332313, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: -7012290258535332313, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: m_IsActive
@@ -1167,6 +1152,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 39c9d11e94e20d54297645ee29e2dddc, type: 2}
+    - target: {fileID: -6303301564506405451, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: -6303301564506405451, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -1195,10 +1184,18 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -0.705
       objectReference: {fileID: 0}
+    - target: {fileID: -5312917522602991408, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: -5161691494456478695, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 821dbd01403363e42936e1133b6b2105, type: 2}
+    - target: {fileID: -5113897354390922189, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: -4348871105472227358, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.24323513
@@ -1219,13 +1216,25 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -0.6405457
       objectReference: {fileID: 0}
+    - target: {fileID: -3416535753410711577, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: -3255231316166878722, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 39c9d11e94e20d54297645ee29e2dddc, type: 2}
     - target: {fileID: -2544636051631774587, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -2544636051631774587, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -2492173782281463210, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: -2492173782281463210, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: m_IsActive
@@ -1251,6 +1260,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -1.0663965
       objectReference: {fileID: 0}
+    - target: {fileID: -1754264182817064887, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: -1599089385346045400, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: m_LocalPosition.y
       value: 1.1953504
@@ -1271,6 +1284,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 39c9d11e94e20d54297645ee29e2dddc, type: 2}
+    - target: {fileID: -1217260660545357171, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: -765271074598913104, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -1295,6 +1312,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 821dbd01403363e42936e1133b6b2105, type: 2}
+    - target: {fileID: 637885685314771182, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 662502356570055909, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.47865972
@@ -1320,6 +1341,10 @@ PrefabInstance:
       value: -0.5794308
       objectReference: {fileID: 0}
     - target: {fileID: 1106544764508352559, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1106544764508352559, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
@@ -1330,6 +1355,18 @@ PrefabInstance:
     - target: {fileID: 1155627947638135894, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: m_LocalPosition.z
       value: -0.5793662
+      objectReference: {fileID: 0}
+    - target: {fileID: 1691924155553305260, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1739296617293755807, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1895256683473068713, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 1895256683473068713, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: m_IsActive
@@ -1360,8 +1397,16 @@ PrefabInstance:
       value: -0.44462758
       objectReference: {fileID: 0}
     - target: {fileID: 2702643134499803499, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 2702643134499803499, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2795046574450742426, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 2795046574450742426, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: m_IsActive
@@ -1391,6 +1436,14 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 821dbd01403363e42936e1133b6b2105, type: 2}
+    - target: {fileID: 3588418870350867281, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 3652489016532788294, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 3652489016532788294, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -1410,6 +1463,14 @@ PrefabInstance:
     - target: {fileID: 4065703131071506856, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: m_LocalPosition.z
       value: -0.39047143
+      objectReference: {fileID: 0}
+    - target: {fileID: 4143864730467858295, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4393455715229263630, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
       objectReference: {fileID: 0}
     - target: {fileID: 4393455715229263630, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: m_IsActive
@@ -1447,10 +1508,18 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 39c9d11e94e20d54297645ee29e2dddc, type: 2}
+    - target: {fileID: 5679438163399637080, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 5862933713670529863, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 39c9d11e94e20d54297645ee29e2dddc, type: 2}
+    - target: {fileID: 6336344968712106531, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 6622056949302011844, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.6966437
@@ -1479,6 +1548,10 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -0.73972386
       objectReference: {fileID: 0}
+    - target: {fileID: 7379726536250935151, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 7433971586701853492, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -1495,6 +1568,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 821dbd01403363e42936e1133b6b2105, type: 2}
+    - target: {fileID: 7551886472508470910, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 7708816957813130036, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: m_LocalPosition.y
       value: 0.7581241
@@ -1516,6 +1593,10 @@ PrefabInstance:
       value: -0.7583001
       objectReference: {fileID: 0}
     - target: {fileID: 8132567931667486368, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8132567931667486368, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
@@ -1523,6 +1604,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 821dbd01403363e42936e1133b6b2105, type: 2}
+    - target: {fileID: 8550511304297972597, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 8720146346203594057, guid: d8fde90b4cc307b4a9cd69c9e0c35cc3, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 

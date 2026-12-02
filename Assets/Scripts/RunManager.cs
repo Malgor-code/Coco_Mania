@@ -7,10 +7,6 @@ using static MacheteData;
 
 public enum RunPhase { MainMenu, Hitting, Shop, PerkChoice, BetweenRuns }
 
-/// <summary>
-/// Flujo de la partida: dias, recaudacion, deuda, bancarrota, perks, reanudar/reiniciar y guardado.
-/// No toca paneles: le pide pantallas a la UI con ScreenRequested.
-/// </summary>
 public class RunManager : MonoBehaviour
 {
     static RunManager instance;
@@ -32,12 +28,11 @@ public class RunManager : MonoBehaviour
     static PerkManager Perks => PerkManager.Instance;
     static LegacyManager Legacy => LegacyManager.Instance;
     static DebtManager Debt => DebtManager.Instance;
-
+    float lastBreathLevel;
     public RunPhase Phase { get; private set; } = RunPhase.MainMenu;
     public bool ForcedDecision { get; private set; }
     public bool SkipNextDayDecrement { get; set; }
     public int RunDayCount { get; set; }
-    /// <summary>True mientras corre un minijuego/evento entre dos dias.</summary>
     public bool InEvent { get; private set; }
     bool dayStarting;
 
@@ -54,9 +49,6 @@ public class RunManager : MonoBehaviour
     static int LegacyStartingMachete => Mathf.RoundToInt(Stats.GetSource(SS.Legacy, ST.StartingMachete));
     static int LegacyStartingCoconuts => Mathf.RoundToInt(Stats.GetSource(SS.Legacy, ST.StartingCoconuts));
 
-    // ------------------------------------------------------------------
-    // Ciclo de vida
-    // ------------------------------------------------------------------
     void Awake()
     {
         if (instance != null && instance != this) { Destroy(this); return; }
@@ -104,8 +96,7 @@ public class RunManager : MonoBehaviour
                 EnterRecaudacionPhase();
             }
         }
-
-        bool shouldBeActive = Stats.Get(ST.LastBreathSwing) > 0f && st.Current <= st.Max * 0.2f;
+        bool shouldBeActive = lastBreathLevel > 0f && st.Current <= st.Max * 0.2f;
         if (shouldBeActive != Stats.lastBreathSwingActive)
         {
             Stats.lastBreathSwingActive = shouldBeActive;
@@ -116,16 +107,11 @@ public class RunManager : MonoBehaviour
 
     void OnApplicationQuit() { SaveGame(); }
     void OnApplicationPause(bool paused) { if (paused) SaveGame(); }
-
-    // ---- Reacciones a compras ----
-    void OnSkillUnlocked(SkillUnlocked e) { BetaLogger.Log("skill_" + e.Id); AchievementTracker.Check(); }
+    void OnSkillUnlocked(SkillUnlocked e){BetaLogger.Log("skill_" + e.Id);RefreshLastBreath();AchievementTracker.Check();}
     void OnMacheteBought(MacheteBought e) { BetaLogger.Log("machete_" + e.Index); AchievementTracker.Check(); }
     void OnLegacyPurchased(LegacyPurchased e) { SaveGame(); AchievementTracker.Check(); }
     void OnDebtPaid(DebtPaid e) { AchievementTracker.Check(); }
 
-    // ------------------------------------------------------------------
-    // Inicio de partida y del dia
-    // ------------------------------------------------------------------
     public void BeginNewGame()
     {
         GameManager.Request(GameState.OnGame);
@@ -178,6 +164,7 @@ public class RunManager : MonoBehaviour
     void ActivateHittingPhase()
     {
         Phase = RunPhase.Hitting;
+        RefreshLastBreath();
         dayStarting = false;
         EventBus.Publish(new ScreenRequested(UIScreen.HittingActive));
         Machetes.RecalculateStats();
@@ -506,7 +493,7 @@ public class RunManager : MonoBehaviour
         Machetes.RecalculateStats();
     }
     void SaveGame() => SaveManager.SaveNow();
-
+    void RefreshLastBreath() => lastBreathLevel = Stats.Get(ST.LastBreathSwing);
     public void CaptureRun(GameSaveData d)
     {
         RunPhase effective = dayStarting ? RunPhase.Hitting

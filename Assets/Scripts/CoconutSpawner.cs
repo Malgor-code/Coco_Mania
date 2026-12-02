@@ -57,6 +57,7 @@ public class CoconutSpawner : MonoBehaviour
     readonly Dictionary<CoconutTarget, ObjectPool<CoconutTarget>> poolOf = new Dictionary<CoconutTarget, ObjectPool<CoconutTarget>>();
     readonly HashSet<CoconutTarget> dying = new HashSet<CoconutTarget>();
 
+    void Start() { Prewarm(); }
     void Awake()
     {
         Instance = this;
@@ -310,7 +311,25 @@ public class CoconutSpawner : MonoBehaviour
     {
         return new List<CoconutTarget>(activeCoconuts);
     }
+    public void GetActiveCoconutsNonAlloc(List<CoconutTarget> buffer)
+    {
+        buffer.Clear();
+        buffer.AddRange(activeCoconuts);
+    }
+    public void Prewarm(int countPerType = 8)
+    {
+        var temp = new List<CoconutTarget>(countPerType);
+        foreach (var t in coconutTypes)
+        {
+            GameObject prefab = (t != null && t.prefab != null) ? t.prefab : coconutPrefab;
+            if (prefab == null) continue;
 
+            var pool = GetPool(prefab);
+            temp.Clear();
+            for (int i = 0; i < countPerType; i++) temp.Add(pool.Get());
+            for (int i = 0; i < temp.Count; i++) pool.Release(temp[i]);
+        }
+    }
     Vector3 PickSpawnPosition(Vector3 center)
     {
         Vector3 best = center;
